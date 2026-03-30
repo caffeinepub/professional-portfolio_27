@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrainsMono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Light (cream) mode tokens */
+    --background: 0.96 0.012 90;
+    --foreground: 0.12 0.008 250;
+    --card: 0.99 0.006 90;
+    --card-foreground: 0.12 0.008 250;
+    --popover: 0.99 0.006 90;
+    --popover-foreground: 0.12 0.008 250;
+    --primary: 0.68 0.18 240;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.92 0.015 90;
+    --secondary-foreground: 0.18 0.008 250;
+    --muted: 0.93 0.01 90;
+    --muted-foreground: 0.5 0.01 250;
+    --accent: 0.68 0.18 240;
+    --accent-foreground: 0.99 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.015 90;
+    --input: 0.88 0.015 90;
+    --ring: 0.68 0.18 240;
+    --chart-1: 0.68 0.18 240;
+    --chart-2: 0.65 0.2 145;
+    --chart-3: 0.65 0.2 295;
+    --chart-4: 0.82 0.18 85;
+    --chart-5: 0.7 0.15 30;
+    --sidebar: 0.99 0.006 90;
+    --sidebar-foreground: 0.12 0.008 250;
+    --sidebar-primary: 0.68 0.18 240;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.015 90;
+    --sidebar-accent-foreground: 0.18 0.008 250;
+    --sidebar-border: 0.88 0.015 90;
+    --sidebar-ring: 0.68 0.18 240;
+
+    /* Custom portfolio tokens */
+    --dark-bg: #0f1114;
+    --dark-surface: #171a1f;
+    --dark-border: #2a2d33;
+    --cream-bg: #f2f0e8;
+    --cream-surface: #fafaf7;
+    --blue-accent: #4aa3ff;
+    --purple-accent: #a78bfa;
+    --green-accent: #4ade80;
+    --yellow-accent: #fcd34d;
+    --orange-accent: #fb923c;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "PlusJakartaSans", system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Portfolio section alternating */
+.section-dark {
+  background-color: var(--dark-bg);
+  color: #f2f0e8;
+}
+
+.section-dark-surface {
+  background-color: var(--dark-surface);
+}
+
+.section-light {
+  background-color: var(--cream-bg);
+  color: var(--dark-bg);
+}
+
+.section-cream {
+  background-color: var(--cream-surface);
+  color: var(--dark-bg);
+}
+
+/* Fade in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-delay-1 {
+  transition-delay: 0.1s;
+}
+.fade-in-delay-2 {
+  transition-delay: 0.2s;
+}
+.fade-in-delay-3 {
+  transition-delay: 0.3s;
+}
+.fade-in-delay-4 {
+  transition-delay: 0.4s;
+}
+.fade-in-delay-5 {
+  transition-delay: 0.5s;
+}
+
+/* Skill bar animation */
+.skill-bar {
+  width: 0%;
+  transition: width 1s ease;
+}
+
+/* Nav blur */
+.nav-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
